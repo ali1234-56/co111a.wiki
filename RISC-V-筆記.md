@@ -63,10 +63,50 @@ RISC-V 處理器內含 32 個整數暫存器，x0到x31，如果加上浮點數�
 * \
 ![](https://github.com/ali1234-56/co111a/blob/main/%E6%8C%87%E4%BB%A4%E9%9B%86.PNG)
 
-###  RV32IM 代表 32 位元含乘除法的指令集 (RV32IM = RV32I + RV32M)
+###  RV32I 為最基本的指令集 ，指令表如下表
 ![](https://raw.githubusercontent.com/wiki/riscv2os/riscv2os/img/rv32i1.png)
 ![](https://raw.githubusercontent.com/wiki/riscv2os/riscv2os/img/rv32i2.png)
+### RV32IM 代表 32 位元含乘除法的指令集 (RV32IM = RV32I + RV32M)
+![](https://pic2.zhimg.com/80/v2-261c5f7626df0189f780baf59f2e7815_1440w.webp)
 
-###  RISC-V 狀態
+###  RISC-V 全部指令目前狀態
 ![](https://github.com/ali1234-56/co111a/blob/main/%E6%8C%87%E4%BB%A4%E7%8B%80%E6%85%8B.PNG)
 
+## RISC-V 指令格式
+指令格式是使用二進制編碼的表示結構，正常一條指令區分成操作碼和地址碼\
+\
+![](https://img-blog.csdnimg.cn/161792b5208c405ea73adcacc77ed9db.png#pic_center)\
+### 1. 操作碼
+操作指令的屬性功能和執行指令類型，操作數對應的二進制位數決定了計算機能實現的最大指令數\
+\
+例如,操作碼是 7 位的二進制碼，計算機能夠實現的最大指令數目是 128（2^7）。操作碼根據二進制位數是否具有可變性將其細分為固定長度和可變長度兩種。
+
+### 2. 地址碼
+* **零地址碼**\
+![](https://img-blog.csdnimg.cn/169e9df7e8e343bb8efc6bfd04a3cea1.png#pic_center)\
+零地址碼只有一個操作碼而沒有地址碼，所以無須先設置對應的操作碼，像是空操作、停機等指令
+
+* **一地址碼**\
+![](https://img-blog.csdnimg.cn/08eb7972d7cd406aafd9bb2937ae115d.png#pic_center)\
+一地址碼擁有一個存儲操作數的地址像rs1，也是最終處理結果的保存地址，也被稱為單操作數指令
+
+* **二地址碼**\
+![](https://img-blog.csdnimg.cn/bff432f4e41742ce8682af216170fa44.png#pic_center)\
+二地址碼也被稱作雙操作數指令，屬於當前計算機系統應用最廣泛的\
+rs1 表示源操作數地址和最終處理結果的存儲目的地址，rs2 表示另外一個源操作數地址。
+
+* **三地址碼**\
+![](https://img-blog.csdnimg.cn/a9232f157a8c4b44a2983ec46530e16a.png#pic_center)\
+三地址碼擁有三個地址存放操作數\
+rs1 代表源操作數地址，rs2 代表另外一個源操作數地址，rd 代表目的操作數地址即存放處理結果的地址
+
+## * 三地址碼與前幾碼不同，操作數地址即存放處理結果的地方不是rs1而是rd
+
+### **RISC-V 指令格式是一個典型的三操作數，7 位操作碼的指令格式。 RISC-V 指令集具有六種基本指令格式**
+![](https://raw.githubusercontent.com/wiki/riscv2os/riscv2os/img/riscv_format32_2.png)
+
+* 其中 opcode 表示 7 位指令操作碼，其作用是區分不同的指令
+* funct3 表示 3 位 的功能碼，funct7 表示 7 位的功能碼，它們可以輔助區分不同種類的指令
+* rs1 和 rs2 表示兩個 5 位的源寄存器
+* rd 是 5 位的目的寄存器，指令運算的結果就存儲 rd 中
+* imm 代表不同長度的立即數，可直接作為操作數使用
