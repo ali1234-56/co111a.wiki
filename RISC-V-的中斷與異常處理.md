@@ -127,3 +127,7 @@ mstatus 紀載了大量的資料，根據 RISC-V 架構的規定: 當進入異�
 > 1. MRET
 > 2. SRET
 > 3. URET
+##參考資料
+https://ithelp.ithome.com.tw/articles/10268967?sc=rss.iron
+https://blog.csdn.net/humphreyandkate/article/details/112941145
+https://zhuanlan.zhihu.com/p/575481553
