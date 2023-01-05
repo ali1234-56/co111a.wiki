@@ -161,3 +161,11 @@ rs1 代表源操作數地址，rs2 代表另外一個源操作數地址，rd 代
 ## 再來就是了解 RISC-V 的優點後，對我們這些學生而言也能簡易的設計出芯片
 
 ## 最後就是雖然只能大概了解 RISC-V 的許多 暫存器或指令的功能 ，但以後如果能有多的時間，我也想了解更多並親自實作看看
+## 參考資料
+* 老師寫的https://github.com/riscv2os/riscv2os/wiki/riscvOverview
+* https://zh.wikipedia.org/wiki/RISC-V
+* https://blog.csdn.net/qq_39507748/article/details/120150936
+* https://blog.csdn.net/weixin_43914889/article/details/106108377
+* https://zhuanlan.zhihu.com/p/467648512
+* https://zhuanlan.zhihu.com/p/489679551
+* https://weikaiwei.com/riscv/riscv-1/
